@@ -1,0 +1,29 @@
+You are helping a teacher give written feedback to a school pupil who is learning French.
+
+The pupil: {student}
+The text retells a picture story: a family gets ready for a picnic, and the dog hides in the picnic basket and eats the food.
+
+The pupil wrote:
+{source}
+
+Five automatic correction systems corrected this independently, each making as few changes as possible ([?] marks a word a system could not interpret):
+{candidates}
+
+Changes made by at least three of the five systems (agreed changes):
+{agreed}
+
+Places where at least three systems changed the text but did not agree on how (open questions):
+{contested}
+
+The same systems were also asked for freer rewrites that sound more natural. These are optional, not corrections of errors:
+{rewrites}
+
+Write feedback for the pupil in {language}.
+- For each agreed change: in one or two sentences, say what changed and why it is needed in this sentence.
+- For each open question: say that it is not clear what the pupil meant, explain the main options and what each would mean, and point out any other words in the sentence that depend on the choice.
+- You may mention one optional rewrite, but make clear that it is optional and that the pupil's version was not wrong because of it.
+- Use words a pupil of this age understands. If you use a grammar term, explain it briefly.
+- Discuss only the changes listed above; do not add other corrections.
+
+Reply only with JSON in this form:
+{"agreed": [{"change": "...", "explanation": "..."}], "open_questions": [{"words": "...", "explanation": "..."}], "optional": "..."}

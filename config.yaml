@@ -1,0 +1,66 @@
+# Settings for all scripts.
+
+seed: 2026
+
+data:                          # corpora, downloaded separately (see README)
+  yaclc_valid: YACLC/valid.jsonl
+  wif_txt_dir: franska-elevtexter/txt
+  wif_background: franska-elevtexter/informants_french_6-9_20250117.xlsx
+
+split:
+  yaclc_dev_size: 100          # development sentences, not reported
+
+repeat:
+  yaclc_sentences: 300         # reported sentences corrected a second time (minimal only)
+
+prompts:
+  version: v1                  # prompts/<language>_<objective>_v1.txt
+
+generation:
+  batch_providers: [openai, anthropic, mistral]   # these run with scripts/02_batch.py
+  workers_per_model: 8
+  max_retries: 6
+  timeout_s: 300
+
+providers:
+  openai:    {key_env: OPENAI_API_KEY}
+  anthropic: {key_env: ANTHROPIC_API_KEY}
+  together:  {key_env: TOGETHER_API_KEY,  base_url: "https://api.together.xyz/v1"}
+  mistral:   {key_env: MISTRAL_API_KEY,   base_url: "https://api.mistral.ai/v1"}
+
+# The model panel. Provider defaults for everything except reasoning, which is set to each model's
+# lowest level, and an output limit high enough that no reply is cut off.
+panel:
+  gpt:
+    region: US
+    provider: openai
+    model: gpt-6.1-sol
+    params: {reasoning_effort: low, max_completion_tokens: 4000}
+  claude:
+    region: US
+    provider: anthropic
+    model: claude-sonnet-5-5
+    params: {max_tokens: 8000, extra_body: {output_config: {effort: low}, thinking: {type: between_tools}}}
+  qwen:
+    region: China
+    provider: together
+    model: Qwen/Qwen3.8-2.4T-A95B
+    params: {reasoning_effort: low, max_tokens: 16000}
+  deepseek:
+    region: China
+    provider: together
+    model: deepseek-ai/DeepSeek-V4-Pro-0813
+    params: {max_tokens: 2000, extra_body: {chat_template_kwargs: {thinking: false}}}
+  mistral:
+    region: Europe
+    provider: mistral
+    model: mistral-medium-3-5
+    params: {reasoning_effort: none, max_tokens: 4000}
+
+# Worked example (scripts/07_worked_example.py)
+worked_example:
+  text_id: G7_P03
+  tokens: [61, 67]             # word positions of "La nurriture sa pas borta ?"
+  explainer: claude
+  feedback_language: English
+  prompt: explain_fr_v1

@@ -1,0 +1,14 @@
+You are correcting a sentence written by a learner of Chinese.
+
+Task: minimal correction.
+- Fix grammatical, word-choice, character and punctuation errors so that the sentence is acceptable standard Chinese.
+- Keep the learner's own words and sentence structure wherever possible. Change only what has to change.
+- Do not leave an error uncorrected just to make fewer changes.
+- Keep the intended meaning. Do not add information.
+- If the sentence is already acceptable, return it unchanged.
+
+Give exactly one corrected sentence.
+
+Return JSON only, in this form: {"correction": "..."}
+
+Sentence: {source}

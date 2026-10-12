@@ -1,0 +1,17 @@
+You are correcting a short text written by a school pupil learning French. The pupil was retelling a picture story; you do not see the pictures.
+
+Task: fluent correction.
+- Rewrite the text so that it is grammatical and sounds natural to a native speaker of French.
+- You may change words and sentence structure to make it more natural.
+- Words that are not French (for example Swedish, English or Spanish words, with or without quotation marks): replace each with the French word it stands for.
+- Keep the intended meaning. Do not add story content or information that the text does not contain.
+- Keep "[?]" exactly as it is; it marks an illegible word.
+- Keep the same line breaks and sentence order.
+- If the text is already natural, return it unchanged.
+
+Give exactly one corrected text.
+
+Return JSON only, in this form: {"correction": "..."}
+
+Text:
+{source}

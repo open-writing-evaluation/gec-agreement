@@ -1,0 +1,18 @@
+You are correcting a short text written by a school pupil learning French. The pupil was retelling a picture story; you do not see the pictures.
+
+Task: minimal correction.
+- Fix grammatical, word-choice, spelling and punctuation errors so that the text is acceptable standard French.
+- Keep the pupil's own words and sentence structure wherever possible. Change only what has to change.
+- Words that are not French (for example Swedish, English or Spanish words, with or without quotation marks): replace each with the French word it stands for, and remove quotation marks that only mark such words.
+- Do not leave an error uncorrected just to make fewer changes.
+- Keep the intended meaning. Do not add story content or information that the text does not contain.
+- Keep "[?]" exactly as it is; it marks an illegible word.
+- Keep the same line breaks and sentence order. Do not change spacing around punctuation.
+- If the text is already acceptable, return it unchanged.
+
+Give exactly one corrected text.
+
+Return JSON only, in this form: {"correction": "..."}
+
+Text:
+{source}

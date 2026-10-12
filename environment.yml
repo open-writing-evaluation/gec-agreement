@@ -1,0 +1,27 @@
+# conda env create -f environment.yml
+# conda activate gec-agreement
+# pip install --no-deps git+https://github.com/open-writing-evaluation/jp_errant_bea
+# python -c "import stanza; stanza.download('zh'); stanza.download('fr')"
+name: gec-agreement
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - numpy
+  - pandas
+  - scipy
+  - matplotlib
+  - openpyxl
+  - pyyaml
+  - tqdm
+  - pytorch
+  - openjdk=21        # LanguageTool (05_wif.py)
+  - pip:
+      - openai
+      - anthropic
+      - httpx
+      - stanza
+      - rapidfuzz
+      - pypinyin
+      - language-tool-python==3.4.0

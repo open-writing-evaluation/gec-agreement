@@ -1,0 +1,13 @@
+__pycache__/
+.DS_Store
+YACLC/
+franska-elevtexter/
+data/items/
+data/yaclc/
+data/wif/
+data/edits/
+data/edits_word/
+data/batches/
+data/raw/wif/
+data/raw/explain/
+results/
